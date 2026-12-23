@@ -192,6 +192,18 @@ Run the three parts in this order:
 - `docker compose down -v` — additionally **deletes** the volumes of the version currently set in
   `.env`. **All openBIS data and PATs of this version are lost.** Use this only for a clean reset.
 
-## 10. License
+## 10. Troubleshooting
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file f
+If the ELN shows the error **"Could not access HTTP invoker remote service at [http://...:8081/datastore_server/...] ... Connection refused"**,
+the Data Store Server (DSS) inside `openbis-app` did not come up. Wait 2–3 minutes and reload;
+if the message stays, restart the container:
+
+```bash
+docker compose restart app
+```
+
+Wait another 2–3 minutes and reload the page.
+
+## 11. License
+
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
