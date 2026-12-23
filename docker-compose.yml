@@ -28,6 +28,8 @@ services:
       - personal-access-tokens-enabled=true
       - personal-access-tokens-max-validity-period=31536000 # 365 days in seconds
       - personal-access-tokens-file-path=/data/openbis/personal-access-tokens.json
+      # Generated codes count per object type and restart after deletion (same behaviour as production)
+      - create-continuous-sample-codes=true
     volumes:
       - openbis-app-data:/data
       - openbis-app-etc:/etc/openbis
